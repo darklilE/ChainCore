@@ -71,12 +71,10 @@ document.getElementById('year').textContent=new Date().getFullYear();
     try{
       var adminCanvas=document.getElementById('owner-skin-viewer');
       var adminViewer=new skinview3d.SkinViewer({canvas:adminCanvas,width:96,height:132,skin:skinUrl});
-      adminViewer.controls.enableRotate=false;
       adminViewer.camera.position.set(18,14,35);
       adminViewer.animation=new skinview3d.IdleAnimation();
       var walkCanvas=document.getElementById('walking-skin');
       var walkViewer=new skinview3d.SkinViewer({canvas:walkCanvas,width:128,height:174,skin:skinUrl});
-      walkViewer.controls.enableRotate=false;
       walkViewer.camera.position.set(18,14,35);
       walkViewer.animation=new skinview3d.WalkingAnimation();
     }catch(e){console.warn('Could not load the ChainCore skin model:',e);}
