@@ -26,10 +26,10 @@
 
 
 /* Full-body skin viewer and screen-wide scrolling glitch atmosphere */
-#scroll-glitch-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 18% 38%,#a9002920,transparent 48%),radial-gradient(ellipse at 82% 68%,#00c9ff0c,transparent 42%),linear-gradient(135deg,#080808,#10070a 48%,#080808)}
+#scroll-glitch-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 18% 38%,#a9002920,transparent 48%),radial-gradient(ellipse at 82% 68%,#00c9ff0c,transparent 42%),linear-gradient(135deg,#080808,#10070a 48%,#080808)}
 #scroll-glitch-bg:before{content:"";position:absolute;inset:-20%;background:repeating-linear-gradient(0deg,transparent 0 8px,#ff234018 9px,transparent 10px 19px),repeating-linear-gradient(90deg,transparent 0 89px,#ff23400b 90px,transparent 91px 180px);transform:translate3d(0,var(--glitch-shift,0px),0);opacity:.65}
 #scroll-glitch-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 0 48%,#ff234018 49%,transparent 51%),linear-gradient(90deg,transparent 0 49%,#00d9ff0b 50%,transparent 51%);background-size:100% 13px,37px 100%;mix-blend-mode:screen;opacity:.55}
-.hero{background:radial-gradient(ellipse at 76% 48%,#6e071b55,transparent 43%),linear-gradient(115deg,#080808e8 25%,#17070bd9 100%)}
+main,footer{position:relative;z-index:1}.topline{position:relative;z-index:2}.hero{background:radial-gradient(ellipse at 76% 48%,#6e071b55,transparent 43%),linear-gradient(115deg,#080808e8 25%,#17070bd9 100%)}
 #features{background:linear-gradient(145deg,#0d0d0de8,#10080be8)!important}
 .join{background:linear-gradient(110deg,#350611eF,#10090be8 65%,#090909eF)}
 .owner-skin-viewer{display:block;width:96px;height:132px;flex:0 0 96px;filter:drop-shadow(0 0 12px #f02a4377);image-rendering:auto}
@@ -90,7 +90,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
   window.addEventListener('scroll',function(){if(!glitchTick){window.requestAnimationFrame(updateGlitchBackground);glitchTick=true;}},{passive:true});
   updateGlitchBackground();
   var skinScript=document.createElement('script');
-  skinScript.src='https://unpkg.com/skinview3d@3.4.1/bundles/skinview3d.bundle.js';
+  skinScript.src='https://cdn.jsdelivr.net/npm/skinview3d@3.4.2/bundles/skinview3d.bundle.min.js';
   skinScript.onload=initSkinViewers;
   skinScript.onerror=function(){console.warn('Skin viewer library did not load.');};
   document.head.appendChild(skinScript);
