@@ -35,10 +35,8 @@ main,footer{position:relative;z-index:1}.topline{position:relative;z-index:2}.he
 #features{background:linear-gradient(145deg,#0d0d0de8,#10080be8)!important}
 .join{background:linear-gradient(110deg,#350611eF,#10090be8 65%,#090909eF)}
 .owner-skin-viewer{display:block;width:96px;height:132px;flex:0 0 96px;filter:drop-shadow(0 0 12px #f02a4377);image-rendering:auto}
-to{transform:translateX(calc(100vw + 150px))}}
 .owner-profile{align-items:center}
-#scroll-glitch-bg:before{opacity:.4}}
-}
+#scroll-glitch-bg:before{opacity:.4}
 /* Refined owner profile and YouTube creator feature */
 .owner{border:0;padding:0;margin-top:48px;display:block}
 .owner-card{position:relative;max-width:700px;overflow:hidden;border:1px solid #4a2029;background:linear-gradient(125deg,#171014f5,#0b0b0bf5 68%);box-shadow:0 18px 55px #0008,0 0 35px #c8102e12}
@@ -101,57 +99,73 @@ document.getElementById('year').textContent=new Date().getFullYear();
  if('IntersectionObserver' in window){var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}});},{threshold:0.12,rootMargin:'0px 0px -35px 0px'});targets.forEach(function(el){observer.observe(el);});}
  else{targets.forEach(function(el){el.classList.add('is-visible');});}
 
-  // SkinView3D renders the complete supplied Minecraft skin as a full 3D player model.
+  // Render the ChainCore Minecraft skin in the hero section.
   var skinUrl='https://textures.minecraft.net/texture/f9861b09107d9756e8ba9aceebfa5c913e59de5e7d4cc95b8d8d7ba7716e4c55';
   function initSkinViewers(){
-    if(!window.skinview3d){return;}
+    var canvas=document.getElementById('hero-skin-viewer');
+    if(!canvas || !window.skinview3d){return;}
     try{
-      var heroCanvas=document.getElementById('hero-skin-viewer');
-      if(heroCanvas){
-        var heroViewer=new skinview3d.SkinViewer({canvas:heroCanvas,width:440,height:590,skin:skinUrl});
-        heroViewer.camera.position.set(28,20,48);
-        var model=heroViewer.playerObject.skin||heroViewer.playerObject;
-        var lastTime=0, phase=0, x=0, direction=1, turnPause=0;
-        var walkSpeed=0.72, walkRange=1.65;
-        function lookAround(now){
-          if(!lastTime)lastTime=now;
-          var dt=Math.min((now-lastTime)/1000,0.04);
-          lastTime=now;
-          // Smoothly decelerate, pause, rotate, and accelerate in the opposite direction.
-          if(turnPause>0){
-            turnPause=Math.max(0,turnPause-dt);
-          }else{
-            x+=direction*walkSpeed*dt;
-            if(x>=walkRange){x=walkRange;direction=-1;turnPause=0.22;}
-            if(x<=-walkRange){x=-walkRange;direction=1;turnPause=0.22;}
-          }
-          var moving=turnPause===0?1:0;
-          var stride=phase;
-          if(moving)phase+=dt*7.2;
-          heroViewer.playerObject.position.x=x;
-          heroViewer.playerObject.position.y=Math.abs(Math.sin(stride))*0.075*moving;
-          // Interpolate facing angle rather than snapping when changing direction.
-          var targetYaw=direction>0?-0.18+0.62:-0.18-0.62;
-          var yaw=heroViewer.playerObject.rotation.y;
-          heroViewer.playerObject.rotation.y+=((targetYaw-yaw)*Math.min(1,dt*4.5));
-          heroViewer.playerObject.rotation.z=Math.sin(stride)*0.012*moving;
-          if(model.leftArm)model.leftArm.rotation.x=Math.sin(stride)*0.58*moving-0.035;
-          if(model.rightArm)model.rightArm.rotation.x=-Math.sin(stride)*0.58*moving+0.035;
-          if(model.leftLeg)model.leftLeg.rotation.x=-Math.sin(stride)*0.66*moving;
-          if(model.rightLeg)model.rightLeg.rotation.x=Math.sin(stride)*0.66*moving;
-          if(model.body)model.body.rotation.z=Math.sin(stride)*0.025*moving;
-          if(model.head){
-            model.head.rotation.y=Math.sin(now/1000*0.48)*0.48+Math.sin(now/1000*0.19+1.4)*0.18;
-            model.head.rotation.x=Math.sin(now/1000*0.37+0.8)*0.14;
-            model.head.rotation.z=Math.sin(now/1000*0.29)*0.035;
-          }
-          window.requestAnimationFrame(lookAround);
+      var stage=canvas.parentElement;
+      var width=Math.max(280,stage.clientWidth||440);
+      var height=Math.max(360,stage.clientHeight||590);
+      var viewer=new skinview3d.SkinViewer({
+        canvas:canvas,
+        width:width,
+        height:height,
+        skin:skinUrl
+      });
+      viewer.camera.position.set(0, 18, 42);
+      viewer.camera.lookAt(0, 16, 0);
+      viewer.playerObject.rotation.y=-0.35;
+      viewer.controls.enableRotate=false;
+      viewer.controls.enableZoom=false;
+      viewer.controls.enablePan=false;
+
+      var player=viewer.playerObject;
+      var model=player.skin||player;
+      var last=0, phase=0, x=0, direction=1, pause=0, yaw=-0.35;
+      var range=1.35, speed=0.58;
+      function animate(now){
+        if(!last)last=now;
+        var dt=Math.min((now-last)/1000,0.035);
+        last=now;
+        if(pause>0){
+          pause=Math.max(0,pause-dt);
+        }else{
+          x+=direction*speed*dt;
+          if(x>=range){x=range;direction=-1;pause=0.3;}
+          if(x<=-range){x=-range;direction=1;pause=0.3;}
         }
-        window.requestAnimationFrame(lookAround);
+        var walking=pause===0;
+        if(walking)phase+=dt*6.5;
+        var stride=Math.sin(phase);
+        player.position.x=x;
+        player.position.y=walking?Math.abs(Math.sin(phase))*0.045:0;
+        var targetYaw=direction>0?0.28:-0.95;
+        yaw+=(targetYaw-yaw)*Math.min(1,dt*3.2);
+        player.rotation.y=yaw;
+        if(model.leftArm)model.leftArm.rotation.x=walking?stride*0.48:0;
+        if(model.rightArm)model.rightArm.rotation.x=walking?-stride*0.48:0;
+        if(model.leftLeg)model.leftLeg.rotation.x=walking?-stride*0.55:0;
+        if(model.rightLeg)model.rightLeg.rotation.x=walking?stride*0.55:0;
+        if(model.head){
+          model.head.rotation.y=Math.sin(now/1250)*0.24;
+          model.head.rotation.x=Math.sin(now/1700)*0.08;
         }
-        window.requestAnimationFrame(lookAround);
+        requestAnimationFrame(animate);
       }
-    }catch(e){console.warn('Could not load the ChainCore skin model:',e);}
+      requestAnimationFrame(animate);
+
+      if(window.ResizeObserver){
+        new ResizeObserver(function(){
+          var w=Math.max(280,stage.clientWidth||440);
+          var h=Math.max(360,stage.clientHeight||590);
+          viewer.setSize(w,h);
+        }).observe(stage);
+      }
+    }catch(error){
+      console.error('ChainCore character viewer failed to initialize:',error);
+    }
   }
   var glitchTick=false;
   function updateGlitchBackground(){
