@@ -110,15 +110,28 @@ document.getElementById('year').textContent=new Date().getFullYear();
       if(heroCanvas){
         var heroViewer=new skinview3d.SkinViewer({canvas:heroCanvas,width:440,height:590,skin:skinUrl});
         heroViewer.camera.position.set(28,20,48);
-        heroViewer.playerObject.rotation.y=-0.18;
+        var model=heroViewer.playerObject.skin||heroViewer.playerObject;
         var lookStart=performance.now();
         function lookAround(now){
           var t=(now-lookStart)/1000;
-          if(heroViewer.playerObject.skin && heroViewer.playerObject.skin.head){
-            heroViewer.playerObject.skin.head.rotation.y=Math.sin(t*0.7)*0.28;
-            heroViewer.playerObject.skin.head.rotation.x=Math.sin(t*0.43)*0.07;
+          // Slow, varied glances: left, right, slightly up and down.
+          var glance=Math.sin(t*0.48)*0.52 + Math.sin(t*0.19+1.4)*0.16;
+          if(model.head){
+            model.head.rotation.y=glance;
+            model.head.rotation.x=Math.sin(t*0.37+0.8)*0.16;
+            model.head.rotation.z=Math.sin(t*0.29)*0.045;
           }
-          heroViewer.playerObject.rotation.y=-0.18+Math.sin(t*0.32)*0.10;
+          // A little idle motion so the character feels alive without walking away.
+          heroViewer.playerObject.rotation.y=-0.18+Math.sin(t*0.31)*0.22;
+          heroViewer.playerObject.rotation.x=Math.sin(t*0.23+1)*0.035;
+          heroViewer.playerObject.position.x=Math.sin(t*0.38)*0.045;
+          heroViewer.playerObject.position.y=Math.sin(t*1.25)*0.045;
+          if(model.body){model.body.rotation.z=Math.sin(t*0.55)*0.035;}
+          // Gentle arm and leg shifts, like shifting weight from foot to foot.
+          if(model.leftArm)model.leftArm.rotation.x=Math.sin(t*0.85)*0.10-0.04;
+          if(model.rightArm)model.rightArm.rotation.x=-Math.sin(t*0.85)*0.10+0.04;
+          if(model.leftLeg)model.leftLeg.rotation.x=Math.sin(t*0.85+Math.PI)*0.045;
+          if(model.rightLeg)model.rightLeg.rotation.x=Math.sin(t*0.85)*0.045;
           window.requestAnimationFrame(lookAround);
         }
         window.requestAnimationFrame(lookAround);
