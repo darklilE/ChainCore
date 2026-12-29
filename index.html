@@ -25,13 +25,7 @@
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.reveal.is-visible h2,.reveal.is-visible .card{animation:none}.card{transition:none}}
 
 
-/* Denji human-form hologram */
-.hero-holograms{position:absolute;right:2.5%;top:50%;transform:translateY(-50%);width:min(43vw,500px);height:94%;z-index:0;pointer-events:none;display:flex;align-items:center;justify-content:center;opacity:.82;mix-blend-mode:screen}
-.denji-hologram{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 16px #ff315966) drop-shadow(0 0 22px #35dfff44);animation:denji-flicker 5s steps(2,end) infinite}
-.hero-inner{position:relative;z-index:2}
-@keyframes denji-flicker{0%,91%,94%,100%{opacity:.82;transform:translateX(0)}92%{opacity:.52;transform:translateX(-4px)}93%{opacity:.95;transform:translateX(3px)}}
-@media(max-width:760px){.hero-holograms{right:-10%;width:68vw;height:70%;opacity:.42}.hero-inner{z-index:2}}
-@media(prefers-reduced-motion:reduce){.denji-hologram{animation:none}}
+
 
 /* Full-body skin viewer and screen-wide scrolling glitch atmosphere */
 #scroll-glitch-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 18% 38%,#a9002920,transparent 48%),radial-gradient(ellipse at 82% 68%,#00c9ff0c,transparent 42%),linear-gradient(135deg,#080808,#10070a 48%,#080808)}
@@ -41,12 +35,10 @@ main,footer{position:relative;z-index:1}.topline{position:relative;z-index:2}.he
 #features{background:linear-gradient(145deg,#0d0d0de8,#10080be8)!important}
 .join{background:linear-gradient(110deg,#350611eF,#10090be8 65%,#090909eF)}
 .owner-skin-viewer{display:block;width:96px;height:132px;flex:0 0 96px;filter:drop-shadow(0 0 12px #f02a4377);image-rendering:auto}
-#walking-skin-wrap{position:fixed;left:0;bottom:-5px;width:128px;height:174px;z-index:22;pointer-events:none;animation:skin-walk-across 19s linear infinite}
-#walking-skin{width:128px;height:174px;display:block;filter:drop-shadow(0 0 13px #f02a4388)}
-@keyframes skin-walk-across{from{transform:translateX(-150px)}to{transform:translateX(calc(100vw + 150px))}}
+to{transform:translateX(calc(100vw + 150px))}}
 .owner-profile{align-items:center}
-@media(max-width:760px){#walking-skin-wrap{width:92px;height:130px;bottom:-3px}#walking-skin{width:92px;height:130px}.owner-skin-viewer{width:76px;height:108px;flex-basis:76px}#scroll-glitch-bg:before{opacity:.4}}
-@media(prefers-reduced-motion:reduce){#walking-skin-wrap{animation:none;left:auto;right:4px}#scroll-glitch-bg:before{transform:none}}
+#scroll-glitch-bg:before{opacity:.4}}
+}
 /* Refined owner profile and YouTube creator feature */
 .owner{border:0;padding:0;margin-top:48px;display:block}
 .owner-card{position:relative;max-width:700px;overflow:hidden;border:1px solid #4a2029;background:linear-gradient(125deg,#171014f5,#0b0b0bf5 68%);box-shadow:0 18px 55px #0008,0 0 35px #c8102e12}
@@ -72,25 +64,20 @@ main,footer{position:relative;z-index:1}.topline{position:relative;z-index:2}.he
 .creator-copy p{max-width:480px;margin:0 0 20px;color:#aaa;font-size:12px;line-height:1.8}
 .youtube-btn{gap:12px}.creator-watermark{position:absolute;right:24px;bottom:-45px;font:900 170px/.9 'Barlow Condensed';color:#ffffff06;pointer-events:none}
 @media(max-width:760px){.owner-profile{gap:14px;padding:18px 14px;flex-direction:column;text-align:center}.owner-avatar-frame{width:100%;height:218px;flex-basis:218px;border-right:0;border-bottom:1px solid #ffffff12}.owner-details .section-kicker{margin-bottom:8px}.owner-card-top{padding:14px 16px}.creator-card{padding:26px 22px;gap:18px;align-items:flex-start}.creator-icon{width:54px;height:54px;flex-basis:54px}.creator-icon svg{width:28px;height:28px}.creator-copy h3{font-size:29px}.creator-watermark{right:5px;font-size:120px}}
-/* Integrated Denji portrait, rendered skin fallback and Discord invite slot */
-.hero-denji-art{position:absolute;right:4%;top:50%;transform:translateY(-50%);width:min(38vw,410px);height:min(590px,94%);z-index:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:.84;mix-blend-mode:screen}
-.hero-denji-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080808 0%,transparent 34%,transparent 76%,#10070a66 100%),linear-gradient(0deg,#10070a 0%,transparent 22%,transparent 85%,#10070a55 100%);pointer-events:none}
-.hero-denji-art img{width:100%;height:100%;object-fit:contain;object-position:center;filter:drop-shadow(0 0 26px #ff233c55) saturate(1.08);mask-image:linear-gradient(to bottom,transparent 0%,#000 8%,#000 80%,transparent 100%)}
-.hero:after{z-index:1;pointer-events:none}
-.hero-inner{z-index:2}
-.owner-skin-viewer{display:block;width:160px;height:220px;object-fit:contain;filter:drop-shadow(0 0 18px #f02a4377)}
-.owner-avatar-frame{overflow:hidden}
-.discord-card{margin-top:16px}
-.discord-icon{background:#5865f2;box-shadow:0 0 28px #5865f255}
-.discord-placeholder{display:inline-flex;padding:11px 14px;border:1px solid #5865f288;color:#aeb5ff;font-size:9px;font-weight:900;letter-spacing:1.6px}
-@media(max-width:760px){.hero-denji-art{right:-9%;width:74vw;height:74%;opacity:.5}.hero-denji-art:after{background:linear-gradient(90deg,#08080855,transparent 35%),linear-gradient(0deg,#10070a 0%,transparent 28%,transparent 85%,#10070a44 100%)}.owner-skin-viewer{width:160px;height:220px}}
+
+/* Minecraft skin hero model — stationary, with a gentle looking-around idle */
+.hero-skin-stage{position:absolute;right:4%;top:50%;transform:translateY(-50%);width:min(39vw,440px);height:min(590px,94%);z-index:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:.9;filter:drop-shadow(0 0 25px #c8102e55)}
+#hero-skin-viewer{width:100%;height:100%;display:block}
+.hero-skin-stage:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080808 0%,transparent 32%,transparent 78%,#10070a55 100%),linear-gradient(0deg,#10070a 0%,transparent 20%,transparent 86%,#10070a44 100%);pointer-events:none}
+@media(max-width:760px){.hero-skin-stage{right:-8%;width:70vw;height:72%;opacity:.5}}
+
 </style>
 </head>
 <body>
 <div id="scroll-glitch-bg" aria-hidden="true"></div><div id="scroll-progress" aria-hidden="true"></div><div class="topline"></div>
 <header><div class="wrap"><nav><a class="brand" href="#">CHAIN<span>CORE</span></a><div class="navlinks"><a href="#about">About</a><a href="#features">The SMP</a><a href="#join">Join</a></div><a class="nav-cta" href="#join">Enter the server</a></nav></div></header>
 <main>
-<section class="hero"><div class="hero-mark">C</div><div class="hero-denji-art" aria-hidden="true"><img src="data:image/jpeg;base64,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" alt=""></div><div class="wrap"><div class="hero-inner"><div class="eyebrow">Minecraft Survival Multiplayer</div><h1 class="glitch" data-text="SURVIVE.">SURVIVE.<span>BUILD.</span>CONQUER.</h1><p>A world shaped by its players. Start with nothing, build something unforgettable, and make your mark on the ChainCore Survival SMP.</p><div class="actions"><a class="btn" href="#join">Join the SMP</a><a class="btn secondary" href="#about">Discover ChainCore</a></div></div></div></section>
+<section class="hero"><div class="hero-mark">C</div><div class="hero-skin-stage" aria-label="Animated Minecraft character"><canvas id="hero-skin-viewer"></canvas></div><div class="wrap"><div class="hero-inner"><div class="eyebrow">Minecraft Survival Multiplayer</div><h1 class="glitch" data-text="SURVIVE.">SURVIVE.<span>BUILD.</span>CONQUER.</h1><p>A world shaped by its players. Start with nothing, build something unforgettable, and make your mark on the ChainCore Survival SMP.</p><div class="actions"><a class="btn" href="#join">Join the SMP</a><a class="btn secondary" href="#about">Discover ChainCore</a></div></div></div></section>
 <div class="ticker" aria-label="One world, your story, pure survival, build your legacy"><div class="ticker-track"><div class="ticker-group">ONE WORLD <span>✦</span> YOUR STORY <span>✦</span> PURE SURVIVAL <span>✦</span> BUILD YOUR LEGACY <span>✦</span></div><div class="ticker-group" aria-hidden="true">ONE WORLD <span>✦</span> YOUR STORY <span>✦</span> PURE SURVIVAL <span>✦</span> BUILD YOUR LEGACY <span>✦</span></div></div></div>
 <section class="section" id="about"><div class="wrap"><div class="section-kicker">01 / Welcome to ChainCore</div><h2>A world worth<br>fighting to build.</h2><p class="section-intro">ChainCore is a Survival SMP built around the best part of Minecraft: making your own story. Gather resources, explore the world, build with friends, and create something that lasts.</p><div class="owner-card">
  <div class="owner-card-top"><span class="owner-status"><i></i> SERVER TEAM</span><span class="owner-tag">OWNER / ADMIN</span></div>
@@ -101,7 +88,7 @@ main,footer{position:relative;z-index:1}.topline{position:relative;z-index:2}.he
 <section class="section" id="features" style="background:#0d0d0d;border-top:1px solid #222;border-bottom:1px solid #222"><div class="wrap"><div class="section-kicker">02 / The experience</div><h2>Make it yours.</h2><p class="section-intro">No distractions. Just a survival world and the freedom to decide what comes next.</p><div class="cards"><article class="card"><div class="num">01</div><h3>Pure survival</h3><p>Start from the ground up. Collect, craft, explore, and earn every milestone.</p></article><article class="card"><div class="num">02</div><h3>Your world</h3><p>Build a base, create a town, or disappear into the wilderness. Play your way.</p></article><article class="card"><div class="num">03</div><h3>Build together</h3><p>Team up with other players, trade resources, and leave a mark on the world.</p></article></div></div></section>
 <section class="section join" id="join"><div class="wrap joinbox"><div><div class="section-kicker">03 / Your next world</div><h2>Ready to begin?</h2><p>Connect to ChainCore and start writing your story.<br>Server address and community links will be added here.</p></div><div class="server-box"><small>SERVER IP / ADDRESS</small><div class="server-address">COMING SOON</div><button class="copy" type="button" onclick="alert('The server address has not been added yet.')">SERVER ADDRESS NOT SET</button></div></div></section>
 </main>
-<div id="walking-skin-wrap" aria-hidden="true"><canvas id="walking-skin"></canvas></div><footer><div class="wrap foot"><span>© <span id="year"></span> CHAINCORE SMP</span><span>BUILT FOR THE PLAYERS. POWERED BY SURVIVAL.</span></div></footer>
+<footer><div class="wrap foot"><span>© <span id="year"></span> CHAINCORE SMP</span><span>BUILT FOR THE PLAYERS. POWERED BY SURVIVAL.</span></div></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 (function(){
@@ -119,11 +106,23 @@ document.getElementById('year').textContent=new Date().getFullYear();
   function initSkinViewers(){
     if(!window.skinview3d){return;}
     try{
-      var walkCanvas=document.getElementById('walking-skin');
-      var walkViewer=new skinview3d.SkinViewer({canvas:walkCanvas,width:128,height:174,skin:skinUrl});
-      walkViewer.camera.position.set(18,14,35);
-      walkViewer.playerObject.rotation.y=Math.PI/2;
-      walkViewer.animation=new skinview3d.WalkingAnimation();
+      var heroCanvas=document.getElementById('hero-skin-viewer');
+      if(heroCanvas){
+        var heroViewer=new skinview3d.SkinViewer({canvas:heroCanvas,width:440,height:590,skin:skinUrl});
+        heroViewer.camera.position.set(28,20,48);
+        heroViewer.playerObject.rotation.y=-0.18;
+        var lookStart=performance.now();
+        function lookAround(now){
+          var t=(now-lookStart)/1000;
+          if(heroViewer.playerObject.skin && heroViewer.playerObject.skin.head){
+            heroViewer.playerObject.skin.head.rotation.y=Math.sin(t*0.7)*0.28;
+            heroViewer.playerObject.skin.head.rotation.x=Math.sin(t*0.43)*0.07;
+          }
+          heroViewer.playerObject.rotation.y=-0.18+Math.sin(t*0.32)*0.10;
+          window.requestAnimationFrame(lookAround);
+        }
+        window.requestAnimationFrame(lookAround);
+      }
     }catch(e){console.warn('Could not load the ChainCore skin model:',e);}
   }
   var glitchTick=false;
