@@ -25,6 +25,14 @@
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.reveal.is-visible h2,.reveal.is-visible .card{animation:none}.card{transition:none}}
 
 
+/* Denji human-form hologram */
+.hero-holograms{position:absolute;right:2.5%;top:50%;transform:translateY(-50%);width:min(43vw,500px);height:94%;z-index:0;pointer-events:none;display:flex;align-items:center;justify-content:center;opacity:.82;mix-blend-mode:screen}
+.denji-hologram{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 16px #ff315966) drop-shadow(0 0 22px #35dfff44);animation:denji-flicker 5s steps(2,end) infinite}
+.hero-inner{position:relative;z-index:2}
+@keyframes denji-flicker{0%,91%,94%,100%{opacity:.82;transform:translateX(0)}92%{opacity:.52;transform:translateX(-4px)}93%{opacity:.95;transform:translateX(3px)}}
+@media(max-width:760px){.hero-holograms{right:-10%;width:68vw;height:70%;opacity:.42}.hero-inner{z-index:2}}
+@media(prefers-reduced-motion:reduce){.denji-hologram{animation:none}}
+
 /* Full-body skin viewer and screen-wide scrolling glitch atmosphere */
 #scroll-glitch-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 18% 38%,#a9002920,transparent 48%),radial-gradient(ellipse at 82% 68%,#00c9ff0c,transparent 42%),linear-gradient(135deg,#080808,#10070a 48%,#080808)}
 #scroll-glitch-bg:before{content:"";position:absolute;inset:-20%;background:repeating-linear-gradient(0deg,transparent 0 8px,#ff234018 9px,transparent 10px 19px),repeating-linear-gradient(90deg,transparent 0 89px,#ff23400b 90px,transparent 91px 180px);transform:translate3d(0,var(--glitch-shift,0px),0);opacity:.65}
@@ -45,7 +53,41 @@ main,footer{position:relative;z-index:1}.topline{position:relative;z-index:2}.he
 <div id="scroll-glitch-bg" aria-hidden="true"></div><div id="scroll-progress" aria-hidden="true"></div><div class="topline"></div>
 <header><div class="wrap"><nav><a class="brand" href="#">CHAIN<span>CORE</span></a><div class="navlinks"><a href="#about">About</a><a href="#features">The SMP</a><a href="#join">Join</a></div><a class="nav-cta" href="#join">Enter the server</a></nav></div></header>
 <main>
-<section class="hero"><div class="hero-mark">C</div><div class="hero-holograms" aria-hidden="true"><div class="holo"><svg viewBox="0 0 160 330" role="presentation"><path d="M54 60 L48 22 L80 38 L112 22 L106 62 L121 91 L108 116 L104 156 L132 218 L120 320 L40 320 L28 218 L56 156 L52 116 L39 91 Z"/><path d="M48 42 L12 5 L18 70 L53 82 M111 42 L148 5 L142 70 L107 82"/><path d="M54 83 L106 83 L98 110 L62 110 Z"/><path class="cyan" d="M58 91 L72 91 M88 91 L102 91 M80 116 L80 154 L60 184 L100 184 L80 154 M45 205 L115 205 M50 232 L110 232 M58 260 L102 260"/><path d="M62 154 L25 205 L39 222 M98 154 L135 205 L121 222 M57 184 L43 238 L52 320 M103 184 L117 238 L108 320"/></svg></div><div class="holo"><svg viewBox="0 0 160 330" role="presentation"><path d="M54 60 L48 22 L80 38 L112 22 L106 62 L121 91 L108 116 L104 156 L132 218 L120 320 L40 320 L28 218 L56 156 L52 116 L39 91 Z"/><path d="M48 42 L12 5 L18 70 L53 82 M111 42 L148 5 L142 70 L107 82"/><path class="cyan" d="M58 91 L72 91 M88 91 L102 91 M80 116 L80 154 L60 184 L100 184 L80 154 M45 205 L115 205 M50 232 L110 232"/><path d="M62 154 L25 205 L39 222 M98 154 L135 205 L121 222 M57 184 L43 238 L52 320 M103 184 L117 238 L108 320"/></svg></div></div><div class="wrap"><div class="hero-inner"><div class="eyebrow">Minecraft Survival Multiplayer</div><h1 class="glitch" data-text="SURVIVE.">SURVIVE.<span>BUILD.</span>CONQUER.</h1><p>A world shaped by its players. Start with nothing, build something unforgettable, and make your mark on the ChainCore Survival SMP.</p><div class="actions"><a class="btn" href="#join">Join the SMP</a><a class="btn secondary" href="#about">Discover ChainCore</a></div></div></div></section>
+<section class="hero"><div class="hero-mark">C</div><div class="hero-holograms" aria-hidden="true">
+<svg class="denji-hologram" viewBox="0 0 520 720" role="presentation">
+<defs>
+ <linearGradient id="denjiGlow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff3658"/><stop offset=".52" stop-color="#ff8293"/><stop offset="1" stop-color="#54eaff"/></linearGradient>
+ <linearGradient id="denjiHair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd36b"/><stop offset="1" stop-color="#f38b35"/></linearGradient>
+ <filter id="denjiBlur"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<g fill="none" stroke="url(#denjiGlow)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+ <path opacity=".22" stroke-width="15" filter="url(#denjiBlur)" d="M112 690 L126 470 Q139 395 203 371 L233 344 L292 344 L326 375 Q393 396 411 470 L437 690"/>
+ <path d="M111 690 L126 470 Q139 395 203 371 L233 344 L292 344 L326 375 Q393 396 411 470 L437 690"/>
+ <path d="M205 372 L260 441 L316 372 M233 345 L260 441 L286 345"/>
+ <path d="M238 375 L260 441 L282 375 L302 560 L260 620 L218 560 Z"/>
+ <path d="M260 441 L260 620 M220 560 L300 560"/>
+ <path d="M185 392 L145 445 L126 620 M335 392 L385 445 L411 620"/>
+ <path d="M204 372 L194 455 L224 482 M316 372 L326 455 L296 482"/>
+ <path d="M217 180 Q201 135 226 91 Q246 49 296 57 Q346 63 359 109 Q372 151 350 202 L338 282 Q319 337 264 345 Q216 335 195 282 Z"/>
+ <path d="M201 171 Q174 104 220 51 L214 12 L251 42 L278 5 L294 46 L337 18 L331 66 Q381 93 364 160 L346 126 L332 90 L310 119 L292 79 L269 126 L252 91 L231 142 L215 119 Z" fill="url(#denjiHair)" fill-opacity=".13"/>
+ <path d="M201 170 L180 116 L214 137 L205 75 L241 111 L253 51 L276 104 L304 58 L311 111 L346 82 L334 145"/>
+ <path d="M207 178 Q188 171 190 201 Q194 226 215 224 M350 178 Q372 169 369 198 Q365 222 344 222"/>
+ <path d="M216 184 Q236 166 254 184 M286 184 Q307 166 327 184"/>
+ <path d="M220 189 L250 187 M290 187 L321 189"/>
+ <path d="M263 191 L256 229 L275 232"/>
+ <path d="M230 253 Q262 278 304 249 L293 277 Q260 299 237 274 Z" fill="#ff3658" fill-opacity=".18"/>
+ <path d="M238 257 L250 263 L258 256 L267 265 L276 255 L286 259 L297 251"/>
+ <path d="M242 274 L286 273"/>
+ <path d="M215 282 Q259 309 305 280 M227 309 Q261 327 292 307"/>
+ <path d="M234 343 L233 373 M286 344 L287 373"/>
+ <path d="M143 478 L185 456 L216 510 M378 478 L337 456 L304 510"/>
+ <path d="M151 615 L214 615 M306 615 L389 615"/>
+</g>
+<g fill="#55eaff" opacity=".8"><circle cx="216" cy="188" r="3"/><circle cx="310" cy="188" r="3"/><circle cx="260" cy="441" r="4"/></g>
+<g stroke="#ff3658" stroke-width="1" opacity=".5"><path d="M80 155 H168 M350 155 H448 M95 360 H177 M344 360 H438 M115 535 H175 M346 535 H430"/></g>
+<g fill="#54eaff" opacity=".55"><path d="M84 158h48v3H84zM394 354h35v3h-35zM106 530h52v2h-52zM365 601h44v2h-44z"/></g>
+</svg>
+</div><div class="wrap"><div class="hero-inner"><div class="eyebrow">Minecraft Survival Multiplayer</div><h1 class="glitch" data-text="SURVIVE.">SURVIVE.<span>BUILD.</span>CONQUER.</h1><p>A world shaped by its players. Start with nothing, build something unforgettable, and make your mark on the ChainCore Survival SMP.</p><div class="actions"><a class="btn" href="#join">Join the SMP</a><a class="btn secondary" href="#about">Discover ChainCore</a></div></div></div></section>
 <div class="ticker" aria-label="One world, your story, pure survival, build your legacy"><div class="ticker-track"><div class="ticker-group">ONE WORLD <span>✦</span> YOUR STORY <span>✦</span> PURE SURVIVAL <span>✦</span> BUILD YOUR LEGACY <span>✦</span></div><div class="ticker-group" aria-hidden="true">ONE WORLD <span>✦</span> YOUR STORY <span>✦</span> PURE SURVIVAL <span>✦</span> BUILD YOUR LEGACY <span>✦</span></div></div></div>
 <section class="section" id="about"><div class="wrap"><div class="section-kicker">01 / Welcome to ChainCore</div><h2>A world worth<br>fighting to build.</h2><p class="section-intro">ChainCore is a Survival SMP built around the best part of Minecraft: making your own story. Gather resources, explore the world, build with friends, and create something that lasts.</p><div class="owner"><div class="owner-profile"><canvas class="owner-skin-viewer" id="owner-skin-viewer" aria-label="Full-body Minecraft skin for X_Chainsaw_boy_X"></canvas><div class="owner-details"><div class="section-kicker">Server owner / Admin</div><p><strong>X_Chainsaw_boy_X</strong></p></div></div><div class="owner-tag">[ OWNER ] &nbsp; CHAINCORE</div></div></div></section>
 <section class="section" id="features" style="background:#0d0d0d;border-top:1px solid #222;border-bottom:1px solid #222"><div class="wrap"><div class="section-kicker">02 / The experience</div><h2>Make it yours.</h2><p class="section-intro">No distractions. Just a survival world and the freedom to decide what comes next.</p><div class="cards"><article class="card"><div class="num">01</div><h3>Pure survival</h3><p>Start from the ground up. Collect, craft, explore, and earn every milestone.</p></article><article class="card"><div class="num">02</div><h3>Your world</h3><p>Build a base, create a town, or disappear into the wilderness. Play your way.</p></article><article class="card"><div class="num">03</div><h3>Build together</h3><p>Team up with other players, trade resources, and leave a mark on the world.</p></article></div></div></section>
@@ -71,11 +113,11 @@ document.getElementById('year').textContent=new Date().getFullYear();
     try{
       var adminCanvas=document.getElementById('owner-skin-viewer');
       var adminViewer=new skinview3d.SkinViewer({canvas:adminCanvas,width:96,height:132,skin:skinUrl});
-      adminViewer.camera.position.set(18,14,35);
+      adminViewer.camera.position.set(18,14,35);\n      adminViewer.playerObject.rotation.y=Math.PI/2;
       adminViewer.animation=new skinview3d.IdleAnimation();
       var walkCanvas=document.getElementById('walking-skin');
       var walkViewer=new skinview3d.SkinViewer({canvas:walkCanvas,width:128,height:174,skin:skinUrl});
-      walkViewer.camera.position.set(18,14,35);
+      walkViewer.camera.position.set(18,14,35);\n      walkViewer.playerObject.rotation.y=Math.PI/2;
       walkViewer.animation=new skinview3d.WalkingAnimation();
     }catch(e){console.warn('Could not load the ChainCore skin model:',e);}
   }
