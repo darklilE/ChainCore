@@ -47,6 +47,31 @@ main,footer{position:relative;z-index:1}.topline{position:relative;z-index:2}.he
 .owner-profile{align-items:center}
 @media(max-width:760px){#walking-skin-wrap{width:92px;height:130px;bottom:-3px}#walking-skin{width:92px;height:130px}.owner-skin-viewer{width:76px;height:108px;flex-basis:76px}#scroll-glitch-bg:before{opacity:.4}}
 @media(prefers-reduced-motion:reduce){#walking-skin-wrap{animation:none;left:auto;right:4px}#scroll-glitch-bg:before{transform:none}}
+/* Refined owner profile and YouTube creator feature */
+.owner{border:0;padding:0;margin-top:48px;display:block}
+.owner-card{position:relative;max-width:700px;overflow:hidden;border:1px solid #4a2029;background:linear-gradient(125deg,#171014f5,#0b0b0bf5 68%);box-shadow:0 18px 55px #0008,0 0 35px #c8102e12}
+.owner-card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(#ff5267,#c8102e,transparent)}
+.owner-card-top{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid #ffffff12;background:#ffffff04}
+.owner-status{display:flex;align-items:center;gap:9px;color:#bdbdbd;font-size:9px;font-weight:900;letter-spacing:2px}
+.owner-status i{width:7px;height:7px;border-radius:50%;background:#ff4059;box-shadow:0 0 12px #ff4059}
+.owner-tag{color:#ff6578;font-size:9px;font-weight:900;letter-spacing:2px}
+.owner-profile{display:flex;align-items:center;gap:30px;padding:24px 30px 26px}
+.owner-avatar-frame{width:190px;height:226px;flex:0 0 190px;display:flex;align-items:center;justify-content:center;position:relative;background:radial-gradient(ellipse at 50% 65%,#c8102e2b,transparent 68%);border-right:1px solid #ffffff12}
+.owner-skin-viewer{width:160px;height:220px;filter:drop-shadow(0 0 18px #f02a4377)}
+.owner-details .section-kicker{margin-bottom:10px}
+.owner-details h3{margin:0;color:#fff;font:900 clamp(28px,4vw,42px)/1 'Barlow Condensed';letter-spacing:.5px}
+.owner-details p{margin:10px 0 18px;color:#aaa;font-size:12px}
+.owner-handle{color:#ff5267;font-size:9px;font-weight:900;letter-spacing:2px}
+.creator-section{border-top:1px solid #242424;background:linear-gradient(180deg,#0b0b0b,#10080b)}
+.creator-card{position:relative;display:flex;align-items:center;gap:28px;max-width:850px;margin-top:35px;padding:34px 38px;overflow:hidden;border:1px solid #42202a;background:linear-gradient(110deg,#1b0b10,#101010 70%);box-shadow:0 16px 45px #0007}
+.creator-icon{width:76px;height:76px;flex:0 0 76px;display:grid;place-items:center;background:#c8102e;color:#fff;box-shadow:0 0 28px #c8102e55}
+.creator-icon svg{width:38px;height:38px}
+.creator-copy{position:relative;z-index:1}
+.creator-label{color:#ff6578;font-size:9px;font-weight:900;letter-spacing:2.5px}
+.creator-copy h3{margin:8px 0;font:900 34px 'Barlow Condensed';text-transform:uppercase}
+.creator-copy p{max-width:480px;margin:0 0 20px;color:#aaa;font-size:12px;line-height:1.8}
+.youtube-btn{gap:12px}.creator-watermark{position:absolute;right:24px;bottom:-45px;font:900 170px/.9 'Barlow Condensed';color:#ffffff06;pointer-events:none}
+@media(max-width:760px){.owner-profile{gap:14px;padding:18px 14px;flex-direction:column;text-align:center}.owner-avatar-frame{width:100%;height:218px;flex-basis:218px;border-right:0;border-bottom:1px solid #ffffff12}.owner-details .section-kicker{margin-bottom:8px}.owner-card-top{padding:14px 16px}.creator-card{padding:26px 22px;gap:18px;align-items:flex-start}.creator-icon{width:54px;height:54px;flex-basis:54px}.creator-icon svg{width:28px;height:28px}.creator-copy h3{font-size:29px}.creator-watermark{right:5px;font-size:120px}}
 </style>
 </head>
 <body>
@@ -89,7 +114,12 @@ main,footer{position:relative;z-index:1}.topline{position:relative;z-index:2}.he
 </svg>
 </div><div class="wrap"><div class="hero-inner"><div class="eyebrow">Minecraft Survival Multiplayer</div><h1 class="glitch" data-text="SURVIVE.">SURVIVE.<span>BUILD.</span>CONQUER.</h1><p>A world shaped by its players. Start with nothing, build something unforgettable, and make your mark on the ChainCore Survival SMP.</p><div class="actions"><a class="btn" href="#join">Join the SMP</a><a class="btn secondary" href="#about">Discover ChainCore</a></div></div></div></section>
 <div class="ticker" aria-label="One world, your story, pure survival, build your legacy"><div class="ticker-track"><div class="ticker-group">ONE WORLD <span>✦</span> YOUR STORY <span>✦</span> PURE SURVIVAL <span>✦</span> BUILD YOUR LEGACY <span>✦</span></div><div class="ticker-group" aria-hidden="true">ONE WORLD <span>✦</span> YOUR STORY <span>✦</span> PURE SURVIVAL <span>✦</span> BUILD YOUR LEGACY <span>✦</span></div></div></div>
-<section class="section" id="about"><div class="wrap"><div class="section-kicker">01 / Welcome to ChainCore</div><h2>A world worth<br>fighting to build.</h2><p class="section-intro">ChainCore is a Survival SMP built around the best part of Minecraft: making your own story. Gather resources, explore the world, build with friends, and create something that lasts.</p><div class="owner"><div class="owner-profile"><canvas class="owner-skin-viewer" id="owner-skin-viewer" aria-label="Full-body Minecraft skin for X_Chainsaw_boy_X"></canvas><div class="owner-details"><div class="section-kicker">Server owner / Admin</div><p><strong>X_Chainsaw_boy_X</strong></p></div></div><div class="owner-tag">[ OWNER ] &nbsp; CHAINCORE</div></div></div></section>
+<section class="section" id="about"><div class="wrap"><div class="section-kicker">01 / Welcome to ChainCore</div><h2>A world worth<br>fighting to build.</h2><p class="section-intro">ChainCore is a Survival SMP built around the best part of Minecraft: making your own story. Gather resources, explore the world, build with friends, and create something that lasts.</p><div class="owner-card">
+ <div class="owner-card-top"><span class="owner-status"><i></i> SERVER TEAM</span><span class="owner-tag">OWNER / ADMIN</span></div>
+ <div class="owner-profile"><div class="owner-avatar-frame"><canvas class="owner-skin-viewer" id="owner-skin-viewer" aria-label="Full-body Minecraft skin for X_Chainsaw_boy_X"></canvas></div>
+ <div class="owner-details"><div class="section-kicker">The person behind ChainCore</div><h3>X_Chainsaw_boy_X</h3><p>Server Owner &amp; Administrator</p><span class="owner-handle">CHAINCORE SMP</span></div></div>
+ </div></div></section>
+<section class="section creator-section" id="creator"><div class="wrap"><div class="section-kicker">02 / Follow the creator</div><h2>More ChainCore.<br>Beyond the server.</h2><div class="creator-card"><div class="creator-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M46.9 12.1a5.9 5.9 0 0 0-4.2-4.2C39 6.9 24 6.9 24 6.9s-15 0-18.7 1A5.9 5.9 0 0 0 1.1 12C.1 15.8.1 24 .1 24s0 8.2 1 11.9a5.9 5.9 0 0 0 4.2 4.2c3.7 1 18.7 1 18.7 1s15 0 18.7-1a5.9 5.9 0 0 0 4.2-4.2c1-3.7 1-11.9 1-11.9s0-8.2-1-11.9ZM19.2 31.3V16.7L31.7 24l-12.5 7.3Z"/></svg></div><div class="creator-copy"><span class="creator-label">YOUTUBE CHANNEL</span><h3>Watch ChainCore</h3><p>Check out the channel for videos, Minecraft content, and more from the world of ChainCore.</p><a class="btn youtube-btn" href="https://www.youtube.com/channel/UCllAxMODn1N1oTx6pl1g5PA" target="_blank" rel="noopener noreferrer">VISIT MY CHANNEL <span aria-hidden="true">↗</span></a></div><div class="creator-watermark">CC</div></div></div></section>
 <section class="section" id="features" style="background:#0d0d0d;border-top:1px solid #222;border-bottom:1px solid #222"><div class="wrap"><div class="section-kicker">02 / The experience</div><h2>Make it yours.</h2><p class="section-intro">No distractions. Just a survival world and the freedom to decide what comes next.</p><div class="cards"><article class="card"><div class="num">01</div><h3>Pure survival</h3><p>Start from the ground up. Collect, craft, explore, and earn every milestone.</p></article><article class="card"><div class="num">02</div><h3>Your world</h3><p>Build a base, create a town, or disappear into the wilderness. Play your way.</p></article><article class="card"><div class="num">03</div><h3>Build together</h3><p>Team up with other players, trade resources, and leave a mark on the world.</p></article></div></div></section>
 <section class="section join" id="join"><div class="wrap joinbox"><div><div class="section-kicker">03 / Your next world</div><h2>Ready to begin?</h2><p>Connect to ChainCore and start writing your story.<br>Server address and community links will be added here.</p></div><div class="server-box"><small>SERVER IP / ADDRESS</small><div class="server-address">COMING SOON</div><button class="copy" type="button" onclick="alert('The server address has not been added yet.')">SERVER ADDRESS NOT SET</button></div></div></section>
 </main>
@@ -112,7 +142,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
     if(!window.skinview3d){return;}
     try{
       var adminCanvas=document.getElementById('owner-skin-viewer');
-      var adminViewer=new skinview3d.SkinViewer({canvas:adminCanvas,width:96,height:132,skin:skinUrl});
+      var adminViewer=new skinview3d.SkinViewer({canvas:adminCanvas,width:160,height:220,skin:skinUrl});
       adminViewer.camera.position.set(18,14,35);\n      adminViewer.playerObject.rotation.y=Math.PI/2;
       adminViewer.animation=new skinview3d.IdleAnimation();
       var walkCanvas=document.getElementById('walking-skin');
