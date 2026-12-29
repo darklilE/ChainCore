@@ -40,7 +40,7 @@
 document.getElementById('year').textContent=new Date().getFullYear();
 (function(){
  var progress=document.getElementById('scroll-progress'), ticking=false;
- function updateProgress(){var root=document.documentElement,max=root.scrollHeight-root.clientHeight;progress.style.width+(max>0?(root.scrollTop/max)*100:0)+'%';ticking=false;}
+ function updateProgress(){var root=document.documentElement,max=root.scrollHeight-root.clientHeight;progress.style.width=(max>0?(root.scrollTop/max)*100:0)+'%';ticking=false;}
  window.addEventListener('scroll',function(){if(!ticking){window.requestAnimationFrame(updateProgress);ticking=true;}},{passive:true});
  window.addEventListener('resize',updateProgress,{passive:true});updateProgress();
  var targets=document.querySelectorAll('.section-kicker,.section h2,.section-intro,.owner,.card,.joinbox');
